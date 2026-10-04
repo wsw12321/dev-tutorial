@@ -1,1 +1,9 @@
 rw-algorithm-train-2027/
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.local
+*.tsbuildinfo

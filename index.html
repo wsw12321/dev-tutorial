@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1525" />
+    <meta name="description" content="RoboWalker 算法组基础教学。从环境搭建开始，一步步探索算法与机器人的世界。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>RoboWalker Academy · 算法开发，从零开始</title>
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('rw-theme');
+        document.documentElement.dataset.theme = savedTheme === 'dark' || (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      } catch (_) { document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
