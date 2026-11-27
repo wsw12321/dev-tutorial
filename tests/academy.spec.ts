@@ -42,13 +42,13 @@ test('完整呈现源文标题和四张可加载图片，隐藏编辑器配置',
   await expect(body.locator('a[href*="subscribe?token="]')).toHaveCount(0)
 })
 
-test('中文网址可以复制', async ({ page, context }) => {
+test('三毛机场注册链接可以复制', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto(lessonPath)
-  const copy = page.getByRole('button', { name: '复制网址 三毛导航.com', exact: true })
+  const copy = page.getByRole('button', { name: '复制网址 https://gw-2.smjc2.com/#/register?code=agJybyxp', exact: true })
   await copy.click()
   await expect(copy).toHaveText('已复制')
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('三毛导航.com')
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('https://gw-2.smjc2.com/#/register?code=agJybyxp')
 })
 
 test('图片放大后按 Esc 关闭并恢复键盘焦点', async ({ page }) => {

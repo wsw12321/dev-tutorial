@@ -55,8 +55,8 @@ describe('prepareLesson', () => {
     expect(body).toBe(source.slice(source.indexOf('## 环境概览')).trim())
     for (const number of [1, 2, 3, 4]) expect(body).toContain(`![](resource/pic${number}.png)`)
     expect(body).toContain('https://pan.ustc.edu.cn/share/index/36246c55017b493aa1b2')
-    expect(body).toContain('**evUSrxZA**')
-    expect(body).toContain('三毛导航.com')
+    expect(body).toContain('**agJybyxp**')
+    expect(body).toContain('https://gw-2.smjc2.com/#/register?code=agJybyxp')
     expect(body).toContain('`https://sub-1.smjcdh.top/smjc/api/v1/client/subscribe?token=674c***************`')
   })
 

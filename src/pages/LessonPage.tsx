@@ -58,7 +58,7 @@ const LessonContent = memo(function LessonContent({ body, onImageOpen }: { body:
             pre: ({ children }) => <div className="code-block"><div className="code-toolbar"><span>CODE</span><CopyButton value={childrenText(children).replace(/\n$/, '')} /></div><pre>{children}</pre></div>,
             p: ({ children }) => {
               const text = childrenText(children)
-              if (text.trim() === '三毛导航.com') return <p className="copy-domain"><span>{children}</span><CopyButton value="三毛导航.com" label="复制网址" /></p>
+              if (text.trim() === 'https://gw-2.smjc2.com/#/register?code=agJybyxp') return <p className="copy-domain"><span>{children}</span><CopyButton value="https://gw-2.smjc2.com/#/register?code=agJybyxp" label="复制网址" /></p>
               if (text.includes('详见第 5 节')) return <div className="pending-reference"><p>{children}</p><span><Info size={14} />原文提到的「AI 与 Agent」详细章节尚未更新。</span></div>
               return <p>{children}</p>
             },
