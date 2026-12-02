@@ -5,7 +5,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeSlug from 'rehype-slug'
-import { ArrowLeft, ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, ChevronRight, Copy, FileText, Info, List, Maximize2, Monitor, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, ChevronRight, Copy, FileText, List, Maximize2, Monitor, X } from 'lucide-react'
 import { getLesson, lessons, resolveLessonImage } from '../content/lessons'
 import type { Lesson, LessonImage } from '../content/lessons'
 
@@ -51,7 +51,7 @@ const LessonContent = memo(function LessonContent({ body, onImageOpen }: { body:
   return <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug]} components={{
             a: ({ href, children }) => <a href={href} target={href?.startsWith('http') ? '_blank' : undefined} rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}>{children}</a>,
             img: ({ src, alt }) => {
-              const resolved = resolveLessonImage(typeof src === 'string' ? src : '')
+              const resolved = resolveLessonImage(typeof src === 'string' ? src : '', alt)
               const current: LessonImage = resolved ?? { src: typeof src === 'string' ? src : '', alt: alt || '教学截图' }
               return <span className="lesson-image"><button type="button" aria-label={`放大图片：${current.alt}`} onClick={() => onImageOpen(current)}><img src={current.src} alt={current.alt} width={current.width} height={current.height} loading="lazy" onLoad={() => window.dispatchEvent(new Event('resize'))} /><span className="image-zoom"><Maximize2 size={15} />点击放大</span></button><span className="image-caption">{current.alt}</span></span>
             },
@@ -59,7 +59,6 @@ const LessonContent = memo(function LessonContent({ body, onImageOpen }: { body:
             p: ({ children }) => {
               const text = childrenText(children)
               if (text.trim() === 'https://gw-2.smjc2.com/#/register?code=agJybyxp') return <p className="copy-domain"><span>{children}</span><CopyButton value="https://gw-2.smjc2.com/#/register?code=agJybyxp" label="复制网址" /></p>
-              if (text.includes('详见第 5 节')) return <div className="pending-reference"><p>{children}</p><span><Info size={14} />原文提到的「AI 与 Agent」详细章节尚未更新。</span></div>
               return <p>{children}</p>
             },
             table: ({ children }) => <div className="table-scroll"><table>{children}</table></div>,
@@ -107,7 +106,6 @@ function LessonReader({ lesson }: { lesson: Lesson }) {
       <aside className="course-sidebar"><Link to="/chapters" className="back-link"><ArrowLeft size={15} />全部课程</Link><div className="sidebar-caption">基础入门 <span>FOUNDATION</span></div><p className="course-sidebar-title">算法开发<br />0 基础入门课</p><nav aria-label="课程章节">{lessons.map(item => <Link key={item.id} to={`/lessons/${item.id}`} className={`course-nav-item ${item.id === lesson.id ? 'active' : ''}`} aria-current={item.id === lesson.id ? 'page' : undefined}><span>{String(item.number).padStart(2, '0')}</span><span>{item.title}</span><ChevronRight size={14} /></Link>)}</nav><p className="sidebar-coming"><span />更多课程，持续更新中</p><div className="sidebar-note"><BookOpen size={19} /><p>边读边做，<br />让知识真正成为你的。</p></div></aside>
       <article className="lesson-article">
         <header className="lesson-heading"><span className="eyebrow"><span className="status-dot" />LESSON {String(lesson.number).padStart(3, '0')}</span><h1>{lesson.title}<span>从这里启程。</span></h1><p>{lesson.description}</p><div className="lesson-meta"><span className="author"><span className="avatar">{lesson.author.slice(0, 1)}</span>{lesson.author}</span><span className="meta-divider" /><span><Monitor size={14} />零基础友好</span><span className="meta-divider" /><span className="update-badge">持续更新</span></div></header>
-        {lesson.id === 'lesson-001' && <div className="lesson-update"><Info size={18} /><p>本课目前已更新<strong>环境概览</strong>与<strong>科学上网</strong>。VS Code、Git、Linux、AI 与 Agent 的详细教程将陆续补充。</p></div>}
         <div className="mobile-toc"><button type="button" aria-expanded={tocOpen} aria-controls="mobile-toc-content" onClick={() => setTocOpen(!tocOpen)}><List size={17} /><span>本课目录</span><ChevronDown size={16} className={tocOpen ? 'rotate' : ''} /></button>{tocOpen && <div id="mobile-toc-content">{toc}</div>}</div>
         <div ref={body} className="lesson-prose">
           <LessonContent body={lesson.body} onImageOpen={setImage} />

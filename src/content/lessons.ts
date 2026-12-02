@@ -1,4 +1,5 @@
 import lesson001Raw from './lesson-001.md?raw'
+import lesson001Workshop from './lesson-001-workshop.md?raw'
 import { prepareLesson, type LessonHeading } from '../lib/markdown'
 
 export interface Lesson {
@@ -23,14 +24,14 @@ export interface LessonImage {
   height?: number
 }
 
-const firstLesson = prepareLesson(lesson001Raw)
+const firstLesson = prepareLesson([lesson001Raw, lesson001Workshop].join('\n\n'))
 
 export const lessons: Lesson[] = [
   {
     id: 'lesson-001',
     number: 1,
     title: '环境搭建',
-    description: '认识算法开发的基础工具，从网络环境开始，为之后的学习做好准备。',
+    description: '准备网络与编辑器，运行一个传感器读数程序，再用 Git 保存、在 Linux 复现，并用 AI 补上边界测试。',
     author: firstLesson.metadata.author,
     series: firstLesson.metadata.series,
     courseTitle: firstLesson.metadata.title,
@@ -38,7 +39,7 @@ export const lessons: Lesson[] = [
     body: firstLesson.body,
     headings: firstLesson.headings,
     sourcePath: 'rw-algorithm-train-2027/tutorial/Lesson001-Environment_Setup.md',
-    topics: ['科学上网', 'VS Code', 'Git 与 GitHub', 'Linux', 'AI 与 Agent'],
+    topics: ['科学上网', 'VS Code', 'Git 与 GitHub', 'Linux 环境', 'AI 与 Agent'],
   },
 ]
 
@@ -62,6 +63,20 @@ export const lessonImages: Record<string, LessonImage> = Object.fromEntries(
   ]),
 )
 
-export function resolveLessonImage(source: string): LessonImage | undefined {
-  return lessonImages[source.replace(/^\.\//, '')]
+const workshopAssetPrefix = '../../public/course-assets/lesson-001/'
+const workshopDimensions: Record<string, [number, number]> = {
+  'vscode-layout.png': [1200, 796],
+  'git-stages.png': [1600, 972],
+  'wsl-paths.png': [1600, 916],
+  'ubuntu-alongside.png': [970, 690],
+  'agent-cases.png': [1600, 800],
+}
+
+export function resolveLessonImage(source: string, alt = ''): LessonImage | undefined {
+  if (!source.startsWith(workshopAssetPrefix)) return lessonImages[source.replace(/^\.\//, '')]
+
+  const name = source.slice(workshopAssetPrefix.length)
+  const size = workshopDimensions[name]
+  if (!size) return undefined
+  return { src: `${import.meta.env.BASE_URL}course-assets/lesson-001/${name}`, alt, width: size[0], height: size[1] }
 }

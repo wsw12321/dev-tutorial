@@ -25,7 +25,6 @@ export default function ChaptersPage() {
           <div className="lesson-card-body"><div className="card-status"><span className="status-dot" />可阅读<span className="card-status-divider">/</span>持续更新</div><span className="lesson-card-number">第 {lesson.number} 课</span><h3><Link to={`/lessons/${lesson.id}`}>{lesson.title}</Link></h3><p>{lesson.description}</p><div className="tag-list"><span>基础入门</span><span>图文教程</span></div><div className="lesson-card-footer"><span className="author"><span className="avatar">{lesson.author.slice(0, 1)}</span>{lesson.author}</span><Link to={`/lessons/${lesson.id}`} className="text-link">开始学习<ArrowRight size={17} /></Link></div></div>
         </article>)}
         <div className="coming-soon"><span className="coming-icon"><BookOpen size={23} /></span><div><h3>下一段探索，正在准备中</h3><p>更多课程将陆续上线，先把第一步走扎实。</p></div><span className="small-tag">敬请期待</span></div>
-        <p className="catalog-footnote"><span className="status-dot" />第一课目前包含环境概览与科学上网详细教程，其他主题将逐步补充。</p>
       </div>
     </section>
   </main>

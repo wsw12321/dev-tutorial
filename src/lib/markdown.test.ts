@@ -18,7 +18,7 @@ describe('prepareLesson', () => {
     expect(body.startsWith('## 环境概览')).toBe(true)
   })
 
-  it('includes only the five actual headings in the published lesson', () => {
+  it('preserves the five headings in the synced source', () => {
     expect(prepareLesson(source).headings).toEqual([
       { id: '环境概览', title: '环境概览', level: 2 },
       { id: '科学上网', title: '科学上网', level: 2 },

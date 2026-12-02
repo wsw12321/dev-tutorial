@@ -2,7 +2,14 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 
 const lessonPath = '/lessons/lesson-001'
-const expectedHeadings = ['环境概览', '科学上网', '喵喵工具的下载', '订阅的购买', '工具的使用']
+const topics = ['科学上网', 'VS Code', 'Git 与 GitHub', 'Linux 环境', 'AI 与 Agent']
+const expectedHeadings = [
+  '环境概览', '科学上网', '喵喵工具的下载', '订阅的购买', '工具的使用',
+  'VS Code', '打开项目，选对解释器', '运行三个传感器读数',
+  'Git 与 GitHub', '保存第一个版本', '推到远端，开一次合并请求',
+  'Linux 环境', '在 Windows 安装 WSL 2', '需要双系统时安装 Ubuntu', '在 Ubuntu 运行项目',
+  'AI 与 Agent', '先用一个输入复现问题', '让 Agent 改动，再自己验收',
+]
 
 async function expectNoHorizontalOverflow(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
@@ -24,22 +31,37 @@ test('从首页进入章节并阅读第一课', async ({ page }) => {
   await expect(page).toHaveURL('/chapters')
 })
 
-test('完整呈现源文标题和四张可加载图片，隐藏编辑器配置', async ({ page }) => {
+test('完整呈现第一课各节标题和九张图，隐藏编辑器配置', async ({ page }) => {
   await page.goto(lessonPath)
   const body = page.locator('.lesson-prose')
   await expect(body.getByRole('heading')).toHaveText(expectedHeadings)
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
   await expect(body).not.toContainText(/puppeteer:|printBackground|\[TOC\]|@import|lesson-header/)
-  await expect(page.getByText('原文提到的「AI 与 Agent」详细章节尚未更新。')).toBeVisible()
-  await expect(body.getByRole('img')).toHaveCount(4)
+  await expect(page.getByRole('main')).not.toContainText(/详细内容待补充|详细章节尚未更新|详细教程将陆续补充/)
+  await expect(body.getByRole('img')).toHaveCount(9)
   for (const img of await body.getByRole('img').all()) {
     await img.scrollIntoViewIfNeeded()
     await expect(img).toHaveAttribute('alt', /.+/)
     await expect.poll(() => img.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true)
+    expect(await img.evaluate((element: HTMLImageElement) =>
+      [element.naturalWidth, element.naturalHeight].join('x') === [element.getAttribute('width'), element.getAttribute('height')].join('x'),
+    )).toBe(true)
     await expectNoHorizontalOverflow(page)
   }
   await expect(body.locator('code').filter({ hasText: 'subscribe?token=' })).toHaveCount(1)
   await expect(body.locator('a[href*="subscribe?token="]')).toHaveCount(0)
+})
+
+test('首页五个主题都能直达对应标题，刷新仍定位到该节', async ({ page }) => {
+  for (const topic of topics) {
+    await page.goto('/')
+    await page.getByRole('link', { name: `开始阅读：${topic}`, exact: true }).click()
+    const heading = page.locator('.lesson-prose').getByRole('heading', { name: topic, exact: true })
+    await expect(heading).toBeInViewport()
+    expect(decodeURIComponent(new URL(page.url()).hash.slice(1))).toBe(await heading.getAttribute('id'))
+    await page.reload()
+    await expect(heading).toBeInViewport()
+  }
 })
 
 test('三毛机场注册链接可以复制', async ({ page, context }) => {

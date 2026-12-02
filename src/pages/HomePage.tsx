@@ -1,15 +1,16 @@
 import { useEffect } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, Code2, Cpu, GitBranch, Globe, Layers, Monitor, Sparkles, Terminal } from 'lucide-react';
+import { slug } from 'github-slugger';
 import { Link } from 'react-router-dom';
 import '../styles/home.css';
 import { lessons } from '../content/lessons';
 
 const topics = [
-  { number: '01', title: '科学上网', english: 'CONNECT TO THE WORLD', description: '准备网络工具，让优质开发资源触手可及。', icon: Globe, available: true },
-  { number: '02', title: 'VS Code', english: 'YOUR FIRST WORKSPACE', description: '认识代码编辑器，打造顺手的开发工作台。', icon: Code2, available: false },
-  { number: '03', title: 'Git 与 GitHub', english: 'BUILD TOGETHER', description: '从版本管理出发，迈出团队协作的第一步。', icon: GitBranch, available: false },
-  { number: '04', title: 'Linux 环境', english: 'MEET YOUR SYSTEM', description: '了解双系统与 WSL，走进 Linux 开发环境。', icon: Terminal, available: false },
-  { number: '05', title: 'AI 与 Agent', english: 'THINK BEYOND CODE', description: '认识 AI 开发伙伴，探索更高效的学习方式。', icon: Sparkles, available: false },
+  { number: '01', title: '科学上网', english: 'CONNECT TO THE WORLD', description: '准备网络工具，让优质开发资源触手可及。', icon: Globe },
+  { number: '02', title: 'VS Code', english: 'YOUR FIRST WORKSPACE', description: '认识代码编辑器，打造顺手的开发工作台。', icon: Code2 },
+  { number: '03', title: 'Git 与 GitHub', english: 'BUILD TOGETHER', description: '从版本管理出发，迈出团队协作的第一步。', icon: GitBranch },
+  { number: '04', title: 'Linux 环境', english: 'MEET YOUR SYSTEM', description: '了解双系统与 WSL，走进 Linux 开发环境。', icon: Terminal },
+  { number: '05', title: 'AI 与 Agent', english: 'THINK BEYOND CODE', description: '认识 AI 开发伙伴，探索更高效的学习方式。', icon: Sparkles },
 ];
 
 function AlgorithmWorkbench() {
@@ -145,11 +146,11 @@ export default function HomePage() {
         <div className="home-container">
           <div className="learning-path-heading"><div><div className="section-eyebrow"><span /> THE LEARNING PATH</div><h2 id="learning-path-title">从这里，<br className="mobile-break" />构建你的开发世界。</h2><p>第一课的五个环境准备主题，带你认识算法开发的基础工具。</p></div><Link className="home-text-link" to="/chapters">浏览教程<ArrowUpRight size={17} /></Link></div>
           <div className="learning-topics">
-            {topics.map(({ number, title, english, description, icon: Icon, available }) => (
-              <article className={`learning-topic${available ? ' learning-topic-available' : ''}`} key={number}>
+            {topics.map(({ number, title, english, description, icon: Icon }) => (
+              <article className="learning-topic learning-topic-available" key={number}>
                 <div className="topic-topline"><span className="topic-number">{number}</span><Icon size={23} strokeWidth={1.5} /></div>
                 <span className="topic-english">{english}</span><h3>{title}</h3><p>{description}</p>
-                {available ? <Link to="/lessons/lesson-001" className="topic-action"><span><span className="status-dot" />开始阅读</span><ArrowUpRight size={17} /></Link> : <div className="topic-pending"><span />详细内容待补充</div>}
+                <Link to={`/lessons/lesson-001#${slug(title)}`} className="topic-action" aria-label={`开始阅读：${title}`}><span><span className="status-dot" />开始阅读</span><ArrowUpRight size={17} /></Link>
               </article>
             ))}
           </div>

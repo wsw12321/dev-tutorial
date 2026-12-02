@@ -34,9 +34,9 @@ npm run sync:content
 
 1. 在 `src/content/` 新增 Markdown，通过 `?raw` 导入，并调用 `prepareLesson` 提取正文和目录；在 `src/content/lessons.ts` 的 `lessons` 清单新增课程记录，数组顺序就是章节展示顺序，`id` 决定 `/lessons/:lessonId` 地址。
 2. 将截图放入 `public/course-assets/<课程 id>/`，在同文件的 `lessonImages` 中添加 Markdown 图片地址与实际图片、替代文本的映射；实际地址使用 `import.meta.env.BASE_URL` 前缀，填写图片原始 `width`、`height` 可以避免加载时的排版跳动。
-3. 当前图片解析器共用一张映射表，新增图片的 Markdown 地址应使用唯一键（例如 `lesson-002/pic1.png`），不要复用现有 `resource/pic1.png` 等键。若需要从原始资料同步新课，在 `scripts/sync-content.mjs` 的文件列表追加源路径与目标路径。
+3. 各课共用图片解析器，新增图片的 Markdown 地址应使用唯一键（例如 `lesson-002/pic1.png`），不要复用现有 `resource/pic1.png` 等键。若需要从原始资料同步新课，在 `scripts/sync-content.mjs` 的文件列表追加源路径与目标路径。
 
-仅发布有实际正文的课程；第一课概览中尚未展开的主题继续显示待更新提示。
+第一课的四节实操共用一个 `sensor-lab` 项目，可以分别阅读 [VS Code](src/content/lesson-001-workshop.md#vs-code)、[Git 与 GitHub](src/content/lesson-001-workshop.md#git-与-github)、[Linux 环境](src/content/lesson-001-workshop.md#linux-环境) 和 [AI 与 Agent](src/content/lesson-001-workshop.md#ai-与-agent)。网站会将这份实操正文接在同步的第一课原文后面，运行 `sync:content` 时仍可保留实操部分。新增配图存放在 `public/course-assets/lesson-001/`，Markdown 中使用相对路径，页面从 `workshopDimensions` 读取原图尺寸，图注来自 Markdown 替代文本。
 
 ## 验证
 
